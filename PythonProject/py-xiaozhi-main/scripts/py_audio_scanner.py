@@ -20,6 +20,17 @@ def detect_audio_devices():
 
     # 列出所有设备
     devices = sd.query_devices()
+    if len(devices) == 0:
+        print("未检测到任何音频设备。请检查 ALSA/PulseAudio/PipeWire 和 /dev/snd。\n")
+        return None, None
+
+    valid_default_input = (
+        isinstance(default_input, int) and 0 <= default_input < len(devices)
+    )
+    valid_default_output = (
+        isinstance(default_output, int) and 0 <= default_output < len(devices)
+    )
+
     for i, dev_info in enumerate(devices):
         # 打印设备信息
         print(f"设备 {i}: {dev_info['name']}")
@@ -28,9 +39,9 @@ def detect_audio_devices():
         print(f"  - 默认采样率: {dev_info['default_samplerate']}")
         
         # 标记默认设备
-        if i == default_input:
+        if valid_default_input and i == default_input:
             print("  - 🎤 系统默认输入设备")
-        if i == default_output:
+        if valid_default_output and i == default_output:
             print("  - 🔊 系统默认输出设备")
 
         # 识别输入设备（麦克风）
@@ -67,7 +78,7 @@ def detect_audio_devices():
 
     # 推荐麦克风
     recommended_mic = None
-    if default_input is not None:
+    if valid_default_input:
         recommended_mic = (default_input, devices[default_input]["name"])
     elif input_devices:
         # 优先USB设备
@@ -80,7 +91,7 @@ def detect_audio_devices():
 
     # 推荐扬声器
     recommended_speaker = None
-    if default_output is not None:
+    if valid_default_output:
         recommended_speaker = (default_output, devices[default_output]["name"])
     elif output_devices:
         # 优先耳机

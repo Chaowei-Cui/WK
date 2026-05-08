@@ -12,9 +12,9 @@ async def elevator_stairs_function(args: dict) -> str:
     """
     try:
         # 指定Python解释器路径
-        python_path = r"/home/zhuo/miniconda3/bin/python3"
+        python_path = r"/home/unitree/miniconda3/envs/auto_nav/bin/python3"
         # 脚本路径预留，待后续填充
-        script_path = r"/home/zhuo/PycharmProjects/PythonProject/daohang/daohang-dianti.py"
+        script_path = r"/home/unitree/auto_nav/WK/PythonProject/daohang/daohang-dianti.py"
 
         # 检查脚本路径是否已设置
         if not script_path:

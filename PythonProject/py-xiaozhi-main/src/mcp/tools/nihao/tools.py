@@ -6,7 +6,7 @@ from src.utils.logging_config import get_logger
 logger = get_logger(__name__)
 
 # 指定Python解释器路径
-python_path = r"/usr/bin/python3"
+python_path = r"/home/unitree/miniconda3/envs/auto_nav/bin/python3"
 
 
 async def hello_function(args: dict) -> str:
@@ -17,11 +17,11 @@ async def hello_function(args: dict) -> str:
     """
     try:
         # 脚本路径
-        arm_script_path = r"/home/zhuo/unitree_sdk2_python-master/example/g1/high_level/g1_arm_action_example.py"
-        face_script_path = r"/home/zhuo/PycharmProjects/PythonProject/face/face.py"
+        arm_script_path = r"/home/unitree/auto_nav/WK/unitree_sdk2_python/example/g1/high_level/g1_arm_action_example.py"
+        face_script_path = r"/home/unitree/auto_nav/WK/PythonProject/face/face.py"
 
         # 网络接口（保持与机器人配置一致）
-        network_interface = "enp2s0"
+        network_interface = "eth0"
 
         # 动作ID：6 对应“你好”
         action_id = "6"

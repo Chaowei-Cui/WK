@@ -14,11 +14,11 @@ async def bixin_function(args: dict) -> str:
     """
     try:
         # 目标脚本的绝对路径（请根据实际路径修改，确保与你的环境一致）
-        script_path = r"/home/zhuo/PycharmProjects/PythonProject/unitree_sdk2_python-master/example/g1/high_level/g1_arm_action_example.py"
+        script_path = r"/home/unitree/auto_nav/WK/unitree_sdk2_python/example/g1/high_level/g1_arm_action_example.py"
 
 
         # 网络接口（与之前成功运行的配置保持一致）
-        network_interface = "enp2s0"
+        network_interface = "eth0"
 
         # 要执行的动作ID（2对应high five）
         action_id = "8"

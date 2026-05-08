@@ -13,12 +13,12 @@ async def hug_function(args: dict) -> str:
     """
     try:
         # 指定Python解释器路径（使用/usr/bin/python3）
-        python_path = r"/usr/bin/python3"
+        python_path = r"/home/unitree/miniconda3/envs/auto_nav/bin/python3"
 
         # 目标脚本的绝对路径（按指定路径修改）
-        script_path = r"/home/zhuo/unitree_sdk2_python-master/example/g1/high_level/g1_arm_action_example.py"
+        script_path = r"/home/unitree/auto_nav/WK/unitree_sdk2_python/example/g1/high_level/g1_arm_action_example.py"
 
-        network_interface = "enp2s0"  # 网络接口保持不变
+        network_interface = "eth0"  # 网络接口保持不变
         action_id = "3"  # 拥抱动作对应ID=3
 
         # 执行脚本（使用指定的Python解释器）

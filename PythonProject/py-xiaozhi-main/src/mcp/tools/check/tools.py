@@ -14,8 +14,8 @@ async def check_function(args: dict) -> str:
         # 脚本路径和Python解释器路径（按需求指定）
         # python_path = r"/usr/bin/python3"
         # script_path = r"/home/zhuo/point_nav/point4.py"
-        python_path = r"/home/zhuo/miniconda3/bin/python3"
-        script_path = r"/home/zhuo/PycharmProjects/PythonProject/doubao/111.py"
+        python_path = r"/home/unitree/miniconda3/envs/auto_nav/bin/python3"
+        script_path = r"/home/unitree/auto_nav/WK/PythonProject/doubao/111.py"
         # 执行脚本（使用指定的虚拟环境Python解释器）
         result = subprocess.run(
             [python_path, script_path],  # 直接调用脚本，无需额外参数

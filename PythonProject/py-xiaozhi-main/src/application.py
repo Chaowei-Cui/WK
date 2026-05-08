@@ -1,12 +1,12 @@
 import asyncio
 import json
+import os
 import signal
 import sys
 import threading
 from typing import Set
 
-from src.constants.constants import AbortReason, DeviceState, ListeningMode
-from src.display import gui_display
+from src.constants.constants import AbortReason, AudioConfig, DeviceState, ListeningMode
 from src.mcp.mcp_server import McpServer
 from src.protocols.mqtt_protocol import MqttProtocol
 from src.protocols.websocket_protocol import WebsocketProtocol
@@ -86,12 +86,19 @@ class Application:
         self.voice_detected = False
         self.keep_listening = False
         self.aborted = False
+        self._tts_sentence_count = 0
+        self._tts_sentence_limit = int(
+            self.config.get_config("CHAT_OPTIONS.MAX_TTS_SENTENCES", 2)
+        )
 
         # 异步组件
         self.audio_codec = None
+        self.robot_audio_speaker = None
+        self.local_tts_bridge = None
         self.protocol = None
         self.display = None
         self.wake_word_detector = None
+        self.run_mode = None
         # 任务管理
         self.running = False
         self._main_tasks: Set[asyncio.Task] = set()
@@ -131,6 +138,11 @@ class Application:
 
         mode = kwargs.get("mode", "gui")
         protocol = kwargs.get("protocol", "websocket")
+
+        if mode == "gui" and sys.platform.startswith("linux"):
+            if not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
+                logger.warning("未检测到图形显示环境，Application 自动切换到 CLI 模式")
+                mode = "cli"
 
         if mode == "gui":
             # GUI模式：需要创建Qt应用和qasync事件循环
@@ -224,6 +236,7 @@ class Application:
         """
         try:
             self.running = True
+            self.run_mode = mode
 
             # 保存主线程的事件循环
             self._main_loop = asyncio.get_running_loop()
@@ -280,6 +293,9 @@ class Application:
         # 初始化物联网设备
         await self._initialize_iot_devices()
 
+        # 初始化机器人音频
+        await self._initialize_robot_audio()
+
         # 初始化音频编解码器
         await self._initialize_audio()
 
@@ -291,6 +307,9 @@ class Application:
 
         # 设置协议回调
         self._setup_protocol_callbacks()
+
+        # 启动本地TTS桥接服务
+        await self._initialize_local_tts_bridge()
 
         # 启动日程提醒服务
         await self._start_calendar_reminder_service()
@@ -311,7 +330,10 @@ class Application:
             logger.debug("开始初始化音频编解码器")
             from src.audio_codecs.audio_codec import AudioCodec
 
-            self.audio_codec = AudioCodec()
+            enable_output = not (
+                self.robot_audio_speaker and self.robot_audio_speaker.is_active()
+            )
+            self.audio_codec = AudioCodec(enable_output=enable_output)
             await self.audio_codec.initialize()
 
             # 设置实时编码回调
@@ -323,6 +345,40 @@ class Application:
             logger.error("初始化音频设备失败: %s", e, exc_info=True)
             # 确保初始化失败时audio_codec为None
             self.audio_codec = None
+
+    async def _initialize_robot_audio(self):
+        """
+        初始化 Unitree G1 机器人音频通道。
+        """
+        try:
+            from src.utils.unitree_audio import UnitreeAudioSpeaker
+
+            self.robot_audio_speaker = UnitreeAudioSpeaker(self.config)
+            if not self.robot_audio_speaker.is_enabled():
+                logger.info("机器人音频已禁用，将使用本地音频输出")
+                return
+
+            if self.robot_audio_speaker.initialize():
+                logger.info("机器人音频初始化成功，将优先使用机器人本体播报")
+            else:
+                logger.warning("机器人音频初始化失败，将回退到本地音频输出")
+
+        except Exception as e:
+            logger.error(f"初始化机器人音频失败: {e}", exc_info=True)
+            self.robot_audio_speaker = None
+
+    async def _initialize_local_tts_bridge(self):
+        """
+        启动本地文本桥接服务，供导航等外部进程转发文本到当前小智实例。
+        """
+        try:
+            from src.utils.local_tts_bridge import LocalTtsBridgeServer
+
+            self.local_tts_bridge = LocalTtsBridgeServer(self._send_text_tts)
+            await self.local_tts_bridge.start()
+        except Exception as e:
+            logger.error(f"初始化本地TTS桥接服务失败: {e}", exc_info=True)
+            self.local_tts_bridge = None
 
     def _on_encoded_audio(self, encoded_data: bytes):
         """
@@ -378,7 +434,9 @@ class Application:
         logger.debug("设置显示界面类型: %s", mode)
 
         if mode == "gui":
-            self.display = gui_display.GuiDisplay()
+            from src.display.gui_display import GuiDisplay
+
+            self.display = GuiDisplay()
             self._setup_gui_callbacks()
         else:
             from src.display.cli_display import CliDisplay
@@ -548,6 +606,10 @@ class Application:
 
         if self.audio_codec:
             await self.audio_codec.clear_audio_queue()
+            if self.audio_codec.input_device_index is not None:
+                logger.info(
+                    f"开始监听，当前输入设备索引: {self.audio_codec.input_device_index}"
+                )
 
         await self._set_device_state(DeviceState.CONNECTING)
 
@@ -615,6 +677,13 @@ class Application:
 
         logger.info(f"中止语音输出，原因: {reason}")
         self.aborted = True
+
+        if (
+            self.robot_audio_speaker
+            and self.robot_audio_speaker.is_remote_tts_stream_enabled()
+        ):
+            self.robot_audio_speaker.abort_remote_tts_stream()
+
         if self.audio_codec:
             await self.audio_codec.clear_audio_queue()
 
@@ -735,6 +804,23 @@ class Application:
         """
         接收音频数据回调.
         """
+        if self.robot_audio_speaker and self.robot_audio_speaker.is_active():
+            if (
+                self.device_state == DeviceState.SPEAKING
+                and self.robot_audio_speaker.is_remote_tts_stream_enabled()
+                and self.audio_codec
+            ):
+                try:
+                    pcm_array = self.audio_codec.decode_opus_to_pcm(data)
+                    if pcm_array is not None:
+                        self.robot_audio_speaker.enqueue_pcm(
+                            pcm_array.astype("int16").tobytes(),
+                            AudioConfig.OUTPUT_SAMPLE_RATE,
+                        )
+                except Exception as e:
+                    logger.error(f"转发远端TTS到机器人扬声器失败: {e}", exc_info=True)
+            return
+
         if self.device_state == DeviceState.SPEAKING and self.audio_codec:
             try:
                 # 音频数据处理需要实时性，直接创建任务但添加异常处理
@@ -779,7 +865,11 @@ class Application:
             if handler:
                 await handler(data)
             else:
-                logger.warning(f"收到未知类型的消息: {msg_type}")
+                logger.warning(
+                    "收到未知类型的消息: %s, payload: %s",
+                    msg_type,
+                    json.dumps(data, ensure_ascii=False, default=str),
+                )
 
         except Exception as e:
             logger.error(f"处理JSON消息时出错: {e}", exc_info=True)
@@ -796,8 +886,24 @@ class Application:
         elif state == "sentence_start":
             text = data.get("text", "")
             if text:
+                self._tts_sentence_count += 1
+                if (
+                    self._tts_sentence_limit > 0
+                    and self._tts_sentence_count > self._tts_sentence_limit
+                ):
+                    logger.info(
+                        "本轮TTS句数超过限制(%s)，中止后续播报",
+                        self._tts_sentence_limit,
+                    )
+                    await self.abort_speaking(AbortReason.NONE)
+                    return
+
                 logger.info(f"<< {text}")
                 self.set_chat_message("assistant", text)
+
+                if self.robot_audio_speaker and self.robot_audio_speaker.is_active():
+                    if not self.robot_audio_speaker.is_remote_tts_stream_enabled():
+                        self.robot_audio_speaker.enqueue_tts(text)
 
                 import re
 
@@ -810,6 +916,7 @@ class Application:
         处理TTS开始事件.
         """
         logger.info(f"TTS开始，当前状态: {self.device_state}")
+        self._tts_sentence_count = 0
 
         async with self._abort_lock:
             self.aborted = False
@@ -817,11 +924,29 @@ class Application:
         if self.device_state in [DeviceState.IDLE, DeviceState.LISTENING]:
             await self._set_device_state(DeviceState.SPEAKING)
 
+        if (
+            self.robot_audio_speaker
+            and self.robot_audio_speaker.is_remote_tts_stream_enabled()
+        ):
+            self.robot_audio_speaker.start_remote_tts_stream(
+                AudioConfig.OUTPUT_SAMPLE_RATE
+            )
+
     async def _handle_tts_stop(self):
         """
         处理TTS停止事件.
         """
         if self.device_state == DeviceState.SPEAKING:
+            if (
+                self.robot_audio_speaker
+                and self.robot_audio_speaker.is_remote_tts_stream_enabled()
+            ):
+                self.robot_audio_speaker.stop_remote_tts_stream()
+                await asyncio.to_thread(
+                    self.robot_audio_speaker.wait_for_pending_audio,
+                    10.0,
+                )
+
             # 等待音频播放完成（改进：增加等待时间并移除过早的清空操作）
             if self.audio_codec:
                 logger.debug("等待TTS音频播放完成...")
@@ -886,7 +1011,7 @@ class Application:
         初始化唤醒词检测器.
         """
         try:
-            from src.audio_processing.wake_word_detect import WakeWordDetector
+            from src.audio_processing.make_word_detect2 import WakeWordDetector
 
             self.wake_word_detector = WakeWordDetector()
 
@@ -1079,10 +1204,16 @@ class Application:
             # 5. 关闭音频设备
             await self._safe_close_resource(self.audio_codec, "音频设备")
 
-            # 6. 关闭MCP服务器
+            # 6. 关闭机器人音频
+            await self._safe_close_resource(self.robot_audio_speaker, "机器人音频")
+
+            # 7. 关闭本地TTS桥接服务
+            await self._safe_close_resource(self.local_tts_bridge, "本地TTS桥接服务")
+
+            # 8. 关闭MCP服务器
             await self._safe_close_resource(self.mcp_server, "MCP服务器")
 
-            # 7. 清理队列
+            # 9. 清理队列
             try:
                 for q in [
                     self.command_queue,
@@ -1096,7 +1227,7 @@ class Application:
             except Exception as e:
                 logger.error(f"清空队列失败: {e}")
 
-            # 8. 最后停止UI显示
+            # 10. 最后停止UI显示
             await self._safe_close_resource(self.display, "显示界面")
 
             logger.info("应用程序关闭完成")
@@ -1229,6 +1360,20 @@ class Application:
             except Exception as e:
                 return f"卫生间查询失败：{str(e)}"
 
+        if (
+            "茶水间" in input_text.strip()
+            or "茶歇区" in input_text.strip()
+            or "饮水区" in input_text.strip()
+            or "接水" in input_text.strip()
+        ):
+            from src.mcp.mcp_server import get_mcp_server
+            mcp_server = get_mcp_server()
+            try:
+                result = await mcp_server.call_tool("self.tea_room.trigger", {})
+                return f"茶水间导航结果：{result}"
+            except Exception as e:
+                return f"茶水间导航失败：{str(e)}"
+
         if "电梯" in input_text.strip() or "楼梯" in input_text.strip():
             from src.mcp.mcp_server import get_mcp_server
             mcp_server = get_mcp_server()
@@ -1259,6 +1404,17 @@ class Application:
         初始化快捷键管理器.
         """
         try:
+            if self.run_mode != "gui":
+                logger.info("CLI 模式下跳过全局快捷键初始化")
+                return
+
+            if sys.platform.startswith("linux"):
+                if not (
+                    os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")
+                ):
+                    logger.info("未检测到图形显示环境，跳过全局快捷键初始化")
+                    return
+
             from src.views.components.shortcut_manager import (
                 start_global_shortcuts_async,
             )

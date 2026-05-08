@@ -15,13 +15,13 @@ async def handshake_function(args: dict) -> str:
     """
     try:
         # 1. 关键修改：指定conda环境的python3绝对路径
-        python_path = r"/usr/bin/python3"
+        python_path = r"/home/unitree/miniconda3/envs/auto_nav/bin/python3"
 
         # 目标脚本的绝对路径（请再次确认路径是否正确，避免因路径错误导致FileNotFound）
-        script_path = r"/home/zhuo/unitree_sdk2_python-master/example/g1/high_level/g1_arm_action_example.py"
+        script_path = r"/home/unitree/auto_nav/WK/unitree_sdk2_python/example/g1/high_level/g1_arm_action_example.py"
 
         # 网口参数（固定为enp2s0，与之前测试一致）
-        network_interface = "enp2s0"
+        network_interface = "eth0"
 
         # 动作ID（握手动作对应ID为1）
         action_id = "1"

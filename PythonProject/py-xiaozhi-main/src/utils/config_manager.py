@@ -26,6 +26,36 @@ class ConfigManager:
                 "ACTIVATION_VERSION": "v2",  # 可选值: v1, v2
                 "AUTHORIZATION_URL": "https://xiaozhi.me/",
             },
+            "ROBOT_AUDIO": {
+                "ENABLED": True,
+                "SDK_PATH": "../../unitree_sdk2_python",
+                "NETWORK_INTERFACE": None,
+                "SPEAKER_ID": 0,
+                "RPC_TIMEOUT": 10.0,
+                "SET_VOLUME": None,
+                "USE_REMOTE_TTS_STREAM": False,
+            },
+            "AUDIO_IO": {
+                "INPUT_DEVICE_INDEX": None,
+                "INPUT_DEVICE_NAME": None,
+                "OUTPUT_DEVICE_INDEX": None,
+                "OUTPUT_DEVICE_NAME": None,
+                "PREFER_EXTERNAL_INPUT": True,
+                "INPUT_PREFERRED_KEYWORDS": [
+                    "usb",
+                    "mic",
+                    "microphone",
+                    "headset",
+                    "webcam",
+                ],
+                "INPUT_AVOID_KEYWORDS": [
+                    "ape",
+                    "hdmi",
+                    "monitor",
+                    "loopback",
+                    "null",
+                ],
+            },
         },
         "WAKE_WORD_OPTIONS": {
             "USE_WAKE_WORD": False,

@@ -15,10 +15,10 @@ async def kiss_function(args: dict) -> str:
     """
     try:
         # 目标脚本的绝对路径（与原路径一致）
-        script_path = r"/home/zhuo/PycharmProjects/PythonProject/unitree_sdk2_python-master/example/g1/high_level/g1_arm_action_example.py"
+        script_path = r"/home/unitree/auto_nav/WK/unitree_sdk2_python/example/g1/high_level/g1_arm_action_example.py"
 
         # 网络接口（保持与机器人配置一致）
-        network_interface = "enp2s0"
+        network_interface = "eth0"
 
         # 动作ID：7 对应“亲一下”
         action_id = "7"

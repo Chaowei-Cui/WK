@@ -387,6 +387,12 @@ class MusicPlayer:
             if MUTAGEN_AVAILABLE:
                 metadata.extract_metadata()
 
+            # 更新播放状态
+            title = metadata.title or "未知标题"
+            artist = metadata.artist or "未知艺术家"
+            self.current_song = f"{title} - {artist}"
+            self.song_id = file_id
+            self.total_duration = metadata.duration or 0
             # 停止当前播放
             if self.is_playing:
                 pygame.mixer.music.stop()
@@ -395,12 +401,6 @@ class MusicPlayer:
             pygame.mixer.music.load(str(file_path))
             pygame.mixer.music.play()
 
-            # 更新播放状态
-            title = metadata.title or "未知标题"
-            artist = metadata.artist or "未知艺术家"
-            self.current_song = f"{title} - {artist}"
-            self.song_id = file_id
-            self.total_duration = metadata.duration or 0
             self.current_url = str(file_path)  # 本地文件路径
             self.is_playing = True
             self.paused = False

@@ -340,10 +340,20 @@ class McpServer:
         identify_manager.init_tools(self.add_tool, PropertyList, Property, PropertyType)
 
         # 在add_common_tools方法中添加以下代码
-        # 注册厕所查询工具（响应“厕所”“卫生间”）
-        from src.mcp.tools.daohang_weishengjian import get_toilet_manager
+        # 注册办公室查询工具（响应“办公室”）
+        from src.mcp.tools.daohang_office import get_toilet_manager
         toilet_manager = get_toilet_manager()
         toilet_manager.init_tools(self.add_tool, PropertyList, Property, PropertyType)
+
+        # 注册门口导航工具（响应“门口”“大门”）
+        from src.mcp.tools.daohang_door import get_door_manager
+        door_manager = get_door_manager()
+        door_manager.init_tools(self.add_tool, PropertyList, Property, PropertyType)
+
+        # 注册茶水间导航工具（响应“茶水间”“饮水区”）
+        from src.mcp.tools.daohang_chashuijian import get_tea_room_manager
+        tea_room_manager = get_tea_room_manager()
+        tea_room_manager.init_tools(self.add_tool, PropertyList, Property, PropertyType)
 
         # 注册电梯/楼梯查询工具
         from src.mcp.tools.daohang_dianti import get_elevator_stairs_manager
@@ -525,6 +535,25 @@ class McpServer:
             logger.error(f"[MCP] 工具 {tool_name} 执行失败: {e}", exc_info=True)
             await self._reply_error(id, str(e))
 
+    async def call_tool(
+        self, tool_name: str, arguments: Optional[Dict[str, Any]] = None
+    ) -> str:
+        """
+        在本地代码中直接调用已注册的MCP工具.
+        """
+        for tool in self.tools:
+            if tool.name == tool_name:
+                result = json.loads(await tool.call(arguments or {}))
+                content = result.get("content", [])
+                text = ""
+                if content:
+                    text = str(content[0].get("text", ""))
+                if result.get("isError"):
+                    raise RuntimeError(text)
+                return text
+
+        raise ValueError(f"Unknown tool: {tool_name}")
+
     async def _parse_capabilities(self, capabilities):
         """
         解析capabilities.
@@ -567,3 +596,7 @@ class McpServer:
 
         if self._send_callback:
             await self._send_callback(json.dumps(payload))
+
+
+def get_mcp_server():
+    return McpServer.get_instance()

@@ -10,6 +10,7 @@ import sounddevice as sd
 import soxr
 
 from src.constants.constants import AudioConfig
+from src.utils.config_manager import ConfigManager
 from src.utils.logging_config import get_logger
 
 logger = get_logger(__name__)
@@ -20,11 +21,16 @@ class AudioCodec:
     音频编解码器，负责录音编码和播放解码
     """
 
-    def __init__(self):
+    def __init__(self, enable_output: bool = True):
         self.opus_encoder = None
         self.opus_decoder = None
+        self.enable_output = enable_output
+        self.config = ConfigManager.get_instance()
+        self.audio_io_config = self.config.get_config("SYSTEM_OPTIONS.AUDIO_IO", {})
 
         # 设备采样率信息
+        self.input_device_index = None
+        self.output_device_index = None
         self.device_input_sample_rate = None
         self.device_output_sample_rate = None
 
@@ -56,14 +62,16 @@ class AudioCodec:
         初始化音频设备和编解码器
         """
         try:
-            # 查询设备采样率
-            input_device_info = sd.query_devices(sd.default.device[0])
-            output_device_info = sd.query_devices(sd.default.device[1])
+            # 解析输入/输出设备，避免系统默认设备无效时误判为初始化成功
+            input_device_info, output_device_info = self._resolve_audio_devices()
 
             self.device_input_sample_rate = int(input_device_info["default_samplerate"])
-            self.device_output_sample_rate = int(
-                output_device_info["default_samplerate"]
-            )
+            if output_device_info is not None:
+                self.device_output_sample_rate = int(
+                    output_device_info["default_samplerate"]
+                )
+            else:
+                self.device_output_sample_rate = AudioConfig.OUTPUT_SAMPLE_RATE
 
             # 计算输入帧大小
             frame_duration_sec = AudioConfig.FRAME_DURATION / 1000
@@ -104,6 +112,163 @@ class AudioCodec:
             await self.close()
             raise
 
+    def _resolve_audio_devices(self):
+        """
+        解析当前可用的输入/输出设备。
+
+        当系统默认设备无效时，自动回退到首个可用设备；当系统完全没有可见
+        音频设备时，直接抛出明确异常，避免后续流创建阶段产生误导性日志。
+        """
+        devices = sd.query_devices()
+        if len(devices) == 0:
+            raise RuntimeError(
+                "未检测到任何可用音频设备。请检查 ALSA/PulseAudio/PipeWire 是否正常，"
+                "并确认 /dev/snd 已挂载到当前运行环境。"
+            )
+
+        default_input = -1
+        default_output = -1
+        try:
+            if sd.default.device and len(sd.default.device) >= 2:
+                default_input, default_output = sd.default.device
+        except Exception:
+            pass
+
+        self.input_device_index = self._pick_device(
+            devices, default_input, "input", "输入"
+        )
+
+        input_device_info = devices[self.input_device_index]
+        logger.info(
+            f"使用输入设备[{self.input_device_index}]: {input_device_info['name']}"
+        )
+
+        output_device_info = None
+        if self.enable_output:
+            self.output_device_index = self._pick_device(
+                devices, default_output, "output", "输出"
+            )
+            output_device_info = devices[self.output_device_index]
+            logger.info(
+                f"使用输出设备[{self.output_device_index}]: {output_device_info['name']}"
+            )
+        else:
+            self.output_device_index = None
+            logger.info("已禁用本地音频输出流，播放将交由外部音频通道处理")
+
+        return input_device_info, output_device_info
+
+    def _pick_device(self, devices, preferred_index, direction, label):
+        """
+        选择一个可用设备。
+        """
+        channel_key = f"max_{direction}_channels"
+        explicit_index = self.audio_io_config.get(f"{direction.upper()}_DEVICE_INDEX")
+        explicit_name = self.audio_io_config.get(f"{direction.upper()}_DEVICE_NAME")
+        preferred_keywords = [
+            str(keyword).lower()
+            for keyword in self.audio_io_config.get(
+                f"{direction.upper()}_PREFERRED_KEYWORDS", []
+            )
+        ]
+        avoid_keywords = [
+            str(keyword).lower()
+            for keyword in self.audio_io_config.get(
+                f"{direction.upper()}_AVOID_KEYWORDS", []
+            )
+        ]
+        if direction == "input" and not preferred_keywords:
+            preferred_keywords = ["usb", "mic", "microphone", "headset", "webcam"]
+        if direction == "input" and not avoid_keywords:
+            avoid_keywords = ["ape", "hdmi", "monitor", "loopback", "null"]
+
+        if (
+            isinstance(explicit_index, int)
+            and 0 <= explicit_index < len(devices)
+            and devices[explicit_index].get(channel_key, 0) > 0
+        ):
+            logger.info(f"使用配置指定的{label}设备[{explicit_index}]")
+            return explicit_index
+
+        if explicit_name:
+            explicit_name_lower = str(explicit_name).lower()
+            for index, device in enumerate(devices):
+                if (
+                    device.get(channel_key, 0) > 0
+                    and explicit_name_lower in device.get("name", "").lower()
+                ):
+                    logger.info(
+                        f"按名称匹配到配置指定的{label}设备[{index}]: {device['name']}"
+                    )
+                    return index
+
+            logger.warning(f"未找到配置指定的{label}设备名称: {explicit_name}")
+
+        if (
+            isinstance(preferred_index, int)
+            and 0 <= preferred_index < len(devices)
+            and devices[preferred_index].get(channel_key, 0) > 0
+        ):
+            return preferred_index
+
+        candidates = []
+        for index, device in enumerate(devices):
+            if device.get(channel_key, 0) <= 0:
+                continue
+
+            name_lower = device.get("name", "").lower()
+            score = 0
+
+            if direction == "input" and self.audio_io_config.get(
+                "PREFER_EXTERNAL_INPUT", True
+            ):
+                if any(keyword in name_lower for keyword in preferred_keywords):
+                    score += 50
+                if any(keyword in name_lower for keyword in avoid_keywords):
+                    score -= 30
+
+            candidates.append((score, index, device))
+
+        if candidates:
+            candidates.sort(key=lambda item: (-item[0], item[1]))
+            best_score, best_index, best_device = candidates[0]
+
+            if direction == "input":
+                name_lower = best_device.get("name", "").lower()
+                if best_score <= 0 and any(
+                    keyword in name_lower for keyword in avoid_keywords
+                ):
+                    logger.warning(
+                        f"当前选中的输入设备[{best_index}]可能不是实际麦克风: "
+                        f"{best_device['name']}。建议在 config/config.json 中设置 "
+                        "SYSTEM_OPTIONS.AUDIO_IO.INPUT_DEVICE_NAME"
+                    )
+                elif best_score > 0:
+                    logger.info(
+                        f"已优先选择更像麦克风的输入设备[{best_index}]: "
+                        f"{best_device['name']}"
+                    )
+
+            if preferred_index in (-1, None):
+                logger.warning(f"系统默认{label}设备无效，自动回退到设备[{best_index}]")
+            else:
+                logger.warning(
+                    f"首选{label}设备[{preferred_index}]不可用，自动回退到设备[{best_index}]"
+                )
+            return best_index
+
+        for index, device in enumerate(devices):
+            if device.get(channel_key, 0) > 0:
+                if preferred_index in (-1, None):
+                    logger.warning(f"系统默认{label}设备无效，自动回退到设备[{index}]")
+                else:
+                    logger.warning(
+                        f"首选{label}设备[{preferred_index}]不可用，自动回退到设备[{index}]"
+                    )
+                return index
+
+        raise RuntimeError(f"未找到可用{label}设备，请检查系统音频配置")
+
     async def _create_resamplers(self):
         """
         创建输入重采样器，转换设备采样率到16kHz
@@ -136,25 +301,29 @@ class AudioCodec:
                 channels=AudioConfig.CHANNELS,
                 dtype=np.int16,
                 blocksize=self._device_input_frame_size,
+                device=self.input_device_index,
                 callback=self._input_callback,
                 finished_callback=self._input_finished_callback,
                 latency="low",
             )
 
             # 播放流
-            self.output_stream = sd.OutputStream(
-                samplerate=AudioConfig.OUTPUT_SAMPLE_RATE,
-                channels=AudioConfig.CHANNELS,
-                dtype=np.int16,
-                blocksize=AudioConfig.OUTPUT_FRAME_SIZE,
-                callback=self._output_callback,
-                finished_callback=self._output_finished_callback,
-                latency="low",
-            )
+            if self.enable_output:
+                self.output_stream = sd.OutputStream(
+                    samplerate=AudioConfig.OUTPUT_SAMPLE_RATE,
+                    channels=AudioConfig.CHANNELS,
+                    dtype=np.int16,
+                    blocksize=AudioConfig.OUTPUT_FRAME_SIZE,
+                    device=self.output_device_index,
+                    callback=self._output_callback,
+                    finished_callback=self._output_finished_callback,
+                    latency="low",
+                )
 
             # 启动音频流
             self.input_stream.start()
-            self.output_stream.start()
+            if self.output_stream:
+                self.output_stream.start()
 
         except Exception as e:
             logger.error(f"创建音频流失败: {e}")
@@ -300,6 +469,7 @@ class AudioCodec:
                     channels=AudioConfig.CHANNELS,
                     dtype=np.int16,
                     blocksize=self._device_input_frame_size,
+                    device=self.input_device_index,
                     callback=self._input_callback,
                     finished_callback=self._input_finished_callback,
                     latency="low",
@@ -309,6 +479,9 @@ class AudioCodec:
                 return True
             else:
                 # 重建播放流
+                if not self.enable_output:
+                    return None
+
                 if self.output_stream:
                     self.output_stream.stop()
                     self.output_stream.close()
@@ -318,6 +491,7 @@ class AudioCodec:
                     channels=AudioConfig.CHANNELS,
                     dtype=np.int16,
                     blocksize=AudioConfig.OUTPUT_FRAME_SIZE,
+                    device=self.output_device_index,
                     callback=self._output_callback,
                     finished_callback=self._output_finished_callback,
                     latency="low",
@@ -385,18 +559,12 @@ class AudioCodec:
         解码Opus音频数据并放入播放队列
         输出24kHz PCM数据，直接用于播放
         """
+        if not self.enable_output:
+            return
+
         try:
-            # Opus解码为24kHz PCM数据
-            pcm_data = self.opus_decoder.decode(
-                opus_data, AudioConfig.OUTPUT_FRAME_SIZE
-            )
-
-            audio_array = np.frombuffer(pcm_data, dtype=np.int16)
-
-            # 验证数据长度
-            expected_length = AudioConfig.OUTPUT_FRAME_SIZE * AudioConfig.CHANNELS
-            if len(audio_array) != expected_length:
-                logger.warning(f"解码音频长度异常: {len(audio_array)}, 期望: {expected_length}")
+            audio_array = self.decode_opus_to_pcm(opus_data)
+            if audio_array is None:
                 return
 
             # 放入播放缓冲区
@@ -407,10 +575,36 @@ class AudioCodec:
         except Exception as e:
             logger.warning(f"音频写入失败，丢弃此帧: {e}")
 
+    def decode_opus_to_pcm(self, opus_data: bytes) -> Optional[np.ndarray]:
+        """
+        将单帧 Opus 音频解码为 PCM 数组。
+
+        即使本地输出流被禁用，也允许调用这个接口把小智的远端 TTS
+        音频转发到机器人本体扬声器。
+        """
+        if self.opus_decoder is None:
+            logger.warning("Opus解码器未初始化")
+            return None
+
+        pcm_data = self.opus_decoder.decode(opus_data, AudioConfig.OUTPUT_FRAME_SIZE)
+        audio_array = np.frombuffer(pcm_data, dtype=np.int16)
+
+        expected_length = AudioConfig.OUTPUT_FRAME_SIZE * AudioConfig.CHANNELS
+        if len(audio_array) != expected_length:
+            logger.warning(
+                f"解码音频长度异常: {len(audio_array)}, 期望: {expected_length}"
+            )
+            return None
+
+        return audio_array
+
     async def wait_for_audio_complete(self, timeout=10.0):
         """
         等待音频播放完成
         """
+        if not self.enable_output:
+            return
+
         start = time.time()
         
         # 等待播放队列清空

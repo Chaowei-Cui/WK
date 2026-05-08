@@ -1,5 +1,6 @@
 import argparse
 import asyncio
+import os
 import sys
 import time
 import threading
@@ -14,6 +15,21 @@ from src.utils.logging_config import get_logger, setup_logging
 
 
 logger = get_logger(__name__)
+
+
+def has_gui_display() -> bool:
+    """检查当前环境是否具备图形显示能力。"""
+    if sys.platform.startswith("linux"):
+        return bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
+    return True
+
+
+def resolve_run_mode(requested_mode: str) -> str:
+    """在无图形环境时自动回退到 CLI 模式。"""
+    if requested_mode == "gui" and not has_gui_display():
+        logger.warning("未检测到图形显示环境，自动切换到 CLI 模式")
+        return "cli"
+    return requested_mode
 
 
 def play_audio_after_delay(delay, audio_path):
@@ -49,7 +65,8 @@ def play_audio_after_delay(delay, audio_path):
         logger.error(f"音频播放异常: {e}", exc_info=True)
     finally:
         # 清理资源
-        pygame.mixer.music.stop()
+        if pygame.mixer.get_init():
+            pygame.mixer.music.stop()
 
 
 def parse_args():
@@ -58,7 +75,7 @@ def parse_args():
     parser.add_argument(
         "--mode",
         choices=["gui", "cli"],
-        default="cli",
+        default="gui",
         help="运行模式：gui(图形界面) 或 cli(命令行)",
     )
     parser.add_argument(
@@ -74,7 +91,7 @@ def parse_args():
     )
     parser.add_argument(
         "--audio-path",
-        default="/home/zhuo/PycharmProjects/PythonProject/py-xiaozhi-main/111.mp3",
+        default="/home/unitree/auto_nav/WK/PythonProject/py-xiaozhi-main/111.mp3",
         help="指定要播放的MP3文件路径，默认是当前目录下的assistant_start.mp3",
     )
     return parser.parse_args()
@@ -209,6 +226,7 @@ async def main():
     """主函数"""
     setup_logging()
     args = parse_args()
+    args.mode = resolve_run_mode(args.mode)
 
     logger.info("启动小智AI客户端")
 

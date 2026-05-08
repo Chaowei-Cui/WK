@@ -12,8 +12,8 @@ async def identify_function(args: dict) -> str:
     """
     try:
         # 指定Python解释器和脚本路径（与需求一致）
-        python_path = r"/home/zhuo/miniconda3/bin/python3"
-        script_path = r"/home/zhuo/PycharmProjects/PythonProject/face/face.py"
+        python_path = r"/home/unitree/miniconda3/envs/auto_nav/bin/python3"
+        script_path = r"/home/unitree/auto_nav/WK/PythonProject/face/face.py"
 
         # 执行脚本（使用虚拟环境Python）
         result = subprocess.run(
