@@ -1,0 +1,105 @@
+{
+  "SYSTEM_OPTIONS": {
+    "CLIENT_ID": "d9c75a12-1631-4753-b687-19f035c12577",
+    "DEVICE_ID": "3c:6d:66:b2:84:8d",
+    "NETWORK": {
+      "OTA_VERSION_URL": "https://api.tenclass.net/xiaozhi/ota/",
+      "WEBSOCKET_URL": "wss://api.tenclass.net/xiaozhi/v1/",
+      "WEBSOCKET_ACCESS_TOKEN": "test-token",
+      "MQTT_INFO": {
+        "endpoint": "mqtt.xiaozhi.me",
+        "client_id": "GID_test@@@3c_6d_66_b2_84_8d@@@d9c75a12-1631-4753-b687-19f035c12577",
+        "username": "eyJpcCI6IjQ5LjUyLjk2LjgwIn0=",
+        "password": "IbAiRtxWsvj5j2eVKcGY6kpq9Zip5RILhfSqVZ8H+28=",
+        "publish_topic": "device-server",
+        "subscribe_topic": "null"
+      },
+      "ACTIVATION_VERSION": "v2",
+      "AUTHORIZATION_URL": "https://xiaozhi.me/"
+    },
+    "ROBOT_AUDIO": {
+      "ENABLED": true,
+      "SDK_PATH": "../../unitree_sdk2_python",
+      "NETWORK_INTERFACE": null,
+      "SPEAKER_ID": 0,
+      "RPC_TIMEOUT": 10.0,
+      "SET_VOLUME": 100.0,
+      "USE_REMOTE_TTS_STREAM": true
+    },
+    "AUDIO_IO": {
+      "INPUT_DEVICE_INDEX": null,
+      "INPUT_DEVICE_NAME": null,
+      "OUTPUT_DEVICE_INDEX": null,
+      "OUTPUT_DEVICE_NAME": null,
+      "PREFER_EXTERNAL_INPUT": true,
+      "INPUT_PREFERRED_KEYWORDS": [
+        "usb",
+        "mic",
+        "microphone",
+        "headset",
+        "webcam"
+      ],
+      "INPUT_AVOID_KEYWORDS": [
+        "ape",
+        "hdmi",
+        "monitor",
+        "loopback",
+        "null"
+      ]
+    }
+  },
+  "WAKE_WORD_OPTIONS": {
+    "USE_WAKE_WORD": true,
+    "MODEL_PATH": "models",
+    "WAKE_WORDS": [
+      "你好小智"
+    ],
+    "NUM_THREADS": 4,
+    "PROVIDER": "cpu",
+    "MAX_ACTIVE_PATHS": 3,
+    "KEYWORDS_SCORE": 2.2,
+    "KEYWORDS_THRESHOLD": 0.25,
+    "NUM_TRAILING_BLANKS": 1,
+    "SAMPLE_RATE": 16000
+  },
+  "CAMERA": {
+    "camera_index": 0,
+    "frame_width": 640,
+    "frame_height": 480,
+    "fps": 30,
+    "Local_VL_url": "https://open.bigmodel.cn/api/paas/v4/",
+    "VLapi_key": "",
+    "models": "glm-4v-plus"
+  },
+  "SHORTCUTS": {
+    "ENABLED": true,
+    "MANUAL_PRESS": {
+      "modifier": "ctrl",
+      "key": "j",
+      "description": "按住说话"
+    },
+    "AUTO_TOGGLE": {
+      "modifier": "ctrl",
+      "key": "k",
+      "description": "自动对话"
+    },
+    "ABORT": {
+      "modifier": "ctrl",
+      "key": "q",
+      "description": "中断对话"
+    },
+    "MODE_TOGGLE": {
+      "modifier": "ctrl",
+      "key": "m",
+      "description": "切换模式"
+    },
+    "WINDOW_TOGGLE": {
+      "modifier": "ctrl",
+      "key": "w",
+      "description": "显示/隐藏窗口"
+    }
+  },
+  "CHAT_OPTIONS": {
+    "MAX_TTS_SENTENCES": 2
+  }
+}

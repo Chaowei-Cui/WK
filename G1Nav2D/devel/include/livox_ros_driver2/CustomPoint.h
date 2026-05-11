@@ -235,32 +235,18 @@ struct Printer< ::livox_ros_driver2::CustomPoint_<ContainerAllocator> >
 {
   template<typename Stream> static void stream(Stream& s, const std::string& indent, const ::livox_ros_driver2::CustomPoint_<ContainerAllocator>& v)
   {
-    if (false || !indent.empty())
-      s << std::endl;
     s << indent << "offset_time: ";
     Printer<uint32_t>::stream(s, indent + "  ", v.offset_time);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "x: ";
     Printer<float>::stream(s, indent + "  ", v.x);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "y: ";
     Printer<float>::stream(s, indent + "  ", v.y);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "z: ";
     Printer<float>::stream(s, indent + "  ", v.z);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "reflectivity: ";
     Printer<uint8_t>::stream(s, indent + "  ", v.reflectivity);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "tag: ";
     Printer<uint8_t>::stream(s, indent + "  ", v.tag);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "line: ";
     Printer<uint8_t>::stream(s, indent + "  ", v.line);
   }

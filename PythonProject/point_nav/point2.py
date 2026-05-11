@@ -77,10 +77,10 @@ if __name__ == "__main__":
     rospy.init_node("nav_point_player")
 
     # ===== 修改这里即可 =====
-    target_x = -12.414095878601074
-    target_y = 20.286962509155273
-    target_theta = -1.527
-    audio_file = "/home/zhuo/point_nav/audio/dianti.mp3"
+    target_x = -1.06
+    target_y = -0.494
+    target_theta = 0
+    audio_file = "/home/unitree/auto_nav/WK/PythonProject/yinping/上海大学未来技术学院三楼茶水间.mp3"
     threshold = 0.5
 
     node = NavPointPlayer(target_x, target_y, target_theta, audio_file, threshold)

@@ -260,52 +260,29 @@ struct Printer< ::livox_ros_driver2::CustomMsg_<ContainerAllocator> >
 {
   template<typename Stream> static void stream(Stream& s, const std::string& indent, const ::livox_ros_driver2::CustomMsg_<ContainerAllocator>& v)
   {
-    if (false || !indent.empty())
-      s << std::endl;
     s << indent << "header: ";
+    s << std::endl;
     Printer< ::std_msgs::Header_<ContainerAllocator> >::stream(s, indent + "  ", v.header);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "timebase: ";
     Printer<uint64_t>::stream(s, indent + "  ", v.timebase);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "point_num: ";
     Printer<uint32_t>::stream(s, indent + "  ", v.point_num);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "lidar_id: ";
     Printer<uint8_t>::stream(s, indent + "  ", v.lidar_id);
-    if (true || !indent.empty())
-      s << std::endl;
-    s << indent << "rsvd: ";
-    if (v.rsvd.empty() || true)
-      s << "[";
+    s << indent << "rsvd[]" << std::endl;
     for (size_t i = 0; i < v.rsvd.size(); ++i)
     {
-      if (true && i > 0)
-        s << ", ";
-      else if (!true)
-        s << std::endl << indent << "  -";
-      Printer<uint8_t>::stream(s, true ? std::string() : indent + "    ", v.rsvd[i]);
+      s << indent << "  rsvd[" << i << "]: ";
+      Printer<uint8_t>::stream(s, indent + "  ", v.rsvd[i]);
     }
-    if (v.rsvd.empty() || true)
-      s << "]";
-    if (true || !indent.empty())
-      s << std::endl;
-    s << indent << "points: ";
-    if (v.points.empty() || false)
-      s << "[";
+    s << indent << "points[]" << std::endl;
     for (size_t i = 0; i < v.points.size(); ++i)
     {
-      if (false && i > 0)
-        s << ", ";
-      else if (!false)
-        s << std::endl << indent << "  -";
-      Printer< ::livox_ros_driver2::CustomPoint_<ContainerAllocator> >::stream(s, false ? std::string() : indent + "    ", v.points[i]);
+      s << indent << "  points[" << i << "]: ";
+      s << std::endl;
+      s << indent;
+      Printer< ::livox_ros_driver2::CustomPoint_<ContainerAllocator> >::stream(s, indent + "    ", v.points[i]);
     }
-    if (v.points.empty() || false)
-      s << "]";
   }
 };
 

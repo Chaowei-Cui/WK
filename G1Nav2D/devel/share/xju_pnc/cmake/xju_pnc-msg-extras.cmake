@@ -1,2 +1,2 @@
 set(xju_pnc_MESSAGE_FILES "")
-set(xju_pnc_SERVICE_FILES "/home/water/WK/G1Nav2D/src/movebase/srv/xju_task.srv")
+set(xju_pnc_SERVICE_FILES "/home/unitree/auto_nav/WK/G1Nav2D/src/movebase/srv/xju_task.srv")

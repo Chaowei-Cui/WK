@@ -1,0 +1,15 @@
+export CYCLONEDDS_HOME="/home/unitree/auto_nav/WK/cyclonedds/install"
+
+
+
+```bash
+cd WK/G1Nav2D
+
+source devel/setup.bash
+
+rosrun map_server map_saver map:=/projected_map -f /home/你的用户名/map/mymap
+```
+construct map  : 
+
+edit map:  terminal:  gimp 
+
