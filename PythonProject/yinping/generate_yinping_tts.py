@@ -14,8 +14,8 @@ from pathlib import Path
 
 PROJECT_ROOT = Path("/home/unitree/auto_nav/WK/PythonProject/py-xiaozhi-main")
 DEFAULT_OUTPUT_DIR = Path("/home/unitree/auto_nav/WK/PythonProject/yinping")
-DEFAULT_VOICE_TYPE = "zh_male_wennuanahu_uranus_bigtts"
-DEFAULT_FILENAME = "上海大学未来技术学院三楼茶水间.mp3"
+DEFAULT_VOICE_TYPE = "zh_female_gaolengyujie_uranus_bigtts"
+DEFAULT_FILENAME = "test.mp3"
 DEFAULT_TEXT = (
     "已经到达上海大学未来技术学院三楼茶水间，坐落于学院主楼三层，"
     "是师生日常休憩放松、轻松交流的专属空间。整体风格简约清新，"
