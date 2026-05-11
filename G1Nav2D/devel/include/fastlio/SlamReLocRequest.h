@@ -232,32 +232,18 @@ struct Printer< ::fastlio::SlamReLocRequest_<ContainerAllocator> >
 {
   template<typename Stream> static void stream(Stream& s, const std::string& indent, const ::fastlio::SlamReLocRequest_<ContainerAllocator>& v)
   {
-    if (false || !indent.empty())
-      s << std::endl;
     s << indent << "pcd_path: ";
     Printer<std::basic_string<char, std::char_traits<char>, typename std::allocator_traits<ContainerAllocator>::template rebind_alloc<char>>>::stream(s, indent + "  ", v.pcd_path);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "x: ";
     Printer<float>::stream(s, indent + "  ", v.x);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "y: ";
     Printer<float>::stream(s, indent + "  ", v.y);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "z: ";
     Printer<float>::stream(s, indent + "  ", v.z);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "roll: ";
     Printer<float>::stream(s, indent + "  ", v.roll);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "pitch: ";
     Printer<float>::stream(s, indent + "  ", v.pitch);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "yaw: ";
     Printer<float>::stream(s, indent + "  ", v.yaw);
   }

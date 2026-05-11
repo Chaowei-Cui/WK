@@ -153,6 +153,8 @@ fastlio2/CMakeFiles/localizer_node.dir/include/ikd-Tree/ikd_Tree.cpp.o: /usr/inc
 fastlio2/CMakeFiles/localizer_node.dir/include/ikd-Tree/ikd_Tree.cpp.o: /usr/include/pcl-1.10/pcl/point_types.h
 fastlio2/CMakeFiles/localizer_node.dir/include/ikd-Tree/ikd_Tree.cpp.o: /usr/include/pcl-1.10/pcl/register_point_struct.h
 
+fastlio2/CMakeFiles/localizer_node.dir/src/commons.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/livox_ros_driver2/CustomMsg.h
+fastlio2/CMakeFiles/localizer_node.dir/src/commons.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/livox_ros_driver2/CustomPoint.h
 fastlio2/CMakeFiles/localizer_node.dir/src/commons.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/esekfom/esekfom.hpp
 fastlio2/CMakeFiles/localizer_node.dir/src/commons.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/esekfom/util.hpp
 fastlio2/CMakeFiles/localizer_node.dir/src/commons.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/mtk/build_manifold.hpp
@@ -559,6 +561,8 @@ fastlio2/CMakeFiles/localizer_node.dir/src/commons.cpp.o: /usr/include/pcl-1.10/
 fastlio2/CMakeFiles/localizer_node.dir/src/commons.cpp.o: /usr/include/pcl-1.10/pcl/point_types.h
 fastlio2/CMakeFiles/localizer_node.dir/src/commons.cpp.o: /usr/include/pcl-1.10/pcl/register_point_struct.h
 
+fastlio2/CMakeFiles/localizer_node.dir/src/lio_builder/imu_processor.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/livox_ros_driver2/CustomMsg.h
+fastlio2/CMakeFiles/localizer_node.dir/src/lio_builder/imu_processor.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/livox_ros_driver2/CustomPoint.h
 fastlio2/CMakeFiles/localizer_node.dir/src/lio_builder/imu_processor.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/esekfom/esekfom.hpp
 fastlio2/CMakeFiles/localizer_node.dir/src/lio_builder/imu_processor.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/esekfom/util.hpp
 fastlio2/CMakeFiles/localizer_node.dir/src/lio_builder/imu_processor.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/mtk/build_manifold.hpp
@@ -966,6 +970,8 @@ fastlio2/CMakeFiles/localizer_node.dir/src/lio_builder/imu_processor.cpp.o: /usr
 fastlio2/CMakeFiles/localizer_node.dir/src/lio_builder/imu_processor.cpp.o: /usr/include/pcl-1.10/pcl/point_types.h
 fastlio2/CMakeFiles/localizer_node.dir/src/lio_builder/imu_processor.cpp.o: /usr/include/pcl-1.10/pcl/register_point_struct.h
 
+fastlio2/CMakeFiles/localizer_node.dir/src/lio_builder/lio_builder.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/livox_ros_driver2/CustomMsg.h
+fastlio2/CMakeFiles/localizer_node.dir/src/lio_builder/lio_builder.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/livox_ros_driver2/CustomPoint.h
 fastlio2/CMakeFiles/localizer_node.dir/src/lio_builder/lio_builder.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/esekfom/esekfom.hpp
 fastlio2/CMakeFiles/localizer_node.dir/src/lio_builder/lio_builder.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/esekfom/util.hpp
 fastlio2/CMakeFiles/localizer_node.dir/src/lio_builder/lio_builder.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/mtk/build_manifold.hpp
@@ -1388,6 +1394,8 @@ fastlio2/CMakeFiles/localizer_node.dir/src/lio_builder/lio_builder.cpp.o: /usr/i
 fastlio2/CMakeFiles/localizer_node.dir/src/lio_builder/lio_builder.cpp.o: /usr/include/pcl-1.10/pcl/point_types.h
 fastlio2/CMakeFiles/localizer_node.dir/src/lio_builder/lio_builder.cpp.o: /usr/include/pcl-1.10/pcl/register_point_struct.h
 
+fastlio2/CMakeFiles/localizer_node.dir/src/localizer/icp_localizer.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/livox_ros_driver2/CustomMsg.h
+fastlio2/CMakeFiles/localizer_node.dir/src/localizer/icp_localizer.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/livox_ros_driver2/CustomPoint.h
 fastlio2/CMakeFiles/localizer_node.dir/src/localizer/icp_localizer.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/esekfom/esekfom.hpp
 fastlio2/CMakeFiles/localizer_node.dir/src/localizer/icp_localizer.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/esekfom/util.hpp
 fastlio2/CMakeFiles/localizer_node.dir/src/localizer/icp_localizer.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/mtk/build_manifold.hpp
@@ -1898,21 +1906,8 @@ fastlio2/CMakeFiles/localizer_node.dir/src/localizer/icp_localizer.cpp.o: /usr/i
 fastlio2/CMakeFiles/localizer_node.dir/src/localizer/icp_localizer.cpp.o: /usr/include/pcl-1.10/pcl/search/pcl_search.h
 fastlio2/CMakeFiles/localizer_node.dir/src/localizer/icp_localizer.cpp.o: /usr/include/pcl-1.10/pcl/search/search.h
 
-fastlio2/CMakeFiles/localizer_node.dir/src/localizer_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/fastlio/MapConvert.h
-fastlio2/CMakeFiles/localizer_node.dir/src/localizer_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/fastlio/MapConvertRequest.h
-fastlio2/CMakeFiles/localizer_node.dir/src/localizer_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/fastlio/MapConvertResponse.h
-fastlio2/CMakeFiles/localizer_node.dir/src/localizer_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/fastlio/SlamHold.h
-fastlio2/CMakeFiles/localizer_node.dir/src/localizer_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/fastlio/SlamHoldRequest.h
-fastlio2/CMakeFiles/localizer_node.dir/src/localizer_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/fastlio/SlamHoldResponse.h
-fastlio2/CMakeFiles/localizer_node.dir/src/localizer_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/fastlio/SlamReLoc.h
-fastlio2/CMakeFiles/localizer_node.dir/src/localizer_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/fastlio/SlamReLocRequest.h
-fastlio2/CMakeFiles/localizer_node.dir/src/localizer_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/fastlio/SlamReLocResponse.h
-fastlio2/CMakeFiles/localizer_node.dir/src/localizer_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/fastlio/SlamRelocCheck.h
-fastlio2/CMakeFiles/localizer_node.dir/src/localizer_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/fastlio/SlamRelocCheckRequest.h
-fastlio2/CMakeFiles/localizer_node.dir/src/localizer_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/fastlio/SlamRelocCheckResponse.h
-fastlio2/CMakeFiles/localizer_node.dir/src/localizer_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/fastlio/SlamStart.h
-fastlio2/CMakeFiles/localizer_node.dir/src/localizer_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/fastlio/SlamStartRequest.h
-fastlio2/CMakeFiles/localizer_node.dir/src/localizer_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/fastlio/SlamStartResponse.h
+fastlio2/CMakeFiles/localizer_node.dir/src/localizer_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/livox_ros_driver2/CustomMsg.h
+fastlio2/CMakeFiles/localizer_node.dir/src/localizer_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/livox_ros_driver2/CustomPoint.h
 fastlio2/CMakeFiles/localizer_node.dir/src/localizer_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/esekfom/esekfom.hpp
 fastlio2/CMakeFiles/localizer_node.dir/src/localizer_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/esekfom/util.hpp
 fastlio2/CMakeFiles/localizer_node.dir/src/localizer_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/mtk/build_manifold.hpp

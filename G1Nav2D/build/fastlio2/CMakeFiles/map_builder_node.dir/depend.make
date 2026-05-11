@@ -153,6 +153,8 @@ fastlio2/CMakeFiles/map_builder_node.dir/include/ikd-Tree/ikd_Tree.cpp.o: /usr/i
 fastlio2/CMakeFiles/map_builder_node.dir/include/ikd-Tree/ikd_Tree.cpp.o: /usr/include/pcl-1.10/pcl/point_types.h
 fastlio2/CMakeFiles/map_builder_node.dir/include/ikd-Tree/ikd_Tree.cpp.o: /usr/include/pcl-1.10/pcl/register_point_struct.h
 
+fastlio2/CMakeFiles/map_builder_node.dir/src/commons.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/livox_ros_driver2/CustomMsg.h
+fastlio2/CMakeFiles/map_builder_node.dir/src/commons.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/livox_ros_driver2/CustomPoint.h
 fastlio2/CMakeFiles/map_builder_node.dir/src/commons.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/esekfom/esekfom.hpp
 fastlio2/CMakeFiles/map_builder_node.dir/src/commons.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/esekfom/util.hpp
 fastlio2/CMakeFiles/map_builder_node.dir/src/commons.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/mtk/build_manifold.hpp
@@ -559,6 +561,8 @@ fastlio2/CMakeFiles/map_builder_node.dir/src/commons.cpp.o: /usr/include/pcl-1.1
 fastlio2/CMakeFiles/map_builder_node.dir/src/commons.cpp.o: /usr/include/pcl-1.10/pcl/point_types.h
 fastlio2/CMakeFiles/map_builder_node.dir/src/commons.cpp.o: /usr/include/pcl-1.10/pcl/register_point_struct.h
 
+fastlio2/CMakeFiles/map_builder_node.dir/src/lio_builder/imu_processor.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/livox_ros_driver2/CustomMsg.h
+fastlio2/CMakeFiles/map_builder_node.dir/src/lio_builder/imu_processor.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/livox_ros_driver2/CustomPoint.h
 fastlio2/CMakeFiles/map_builder_node.dir/src/lio_builder/imu_processor.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/esekfom/esekfom.hpp
 fastlio2/CMakeFiles/map_builder_node.dir/src/lio_builder/imu_processor.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/esekfom/util.hpp
 fastlio2/CMakeFiles/map_builder_node.dir/src/lio_builder/imu_processor.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/mtk/build_manifold.hpp
@@ -966,6 +970,8 @@ fastlio2/CMakeFiles/map_builder_node.dir/src/lio_builder/imu_processor.cpp.o: /u
 fastlio2/CMakeFiles/map_builder_node.dir/src/lio_builder/imu_processor.cpp.o: /usr/include/pcl-1.10/pcl/point_types.h
 fastlio2/CMakeFiles/map_builder_node.dir/src/lio_builder/imu_processor.cpp.o: /usr/include/pcl-1.10/pcl/register_point_struct.h
 
+fastlio2/CMakeFiles/map_builder_node.dir/src/lio_builder/lio_builder.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/livox_ros_driver2/CustomMsg.h
+fastlio2/CMakeFiles/map_builder_node.dir/src/lio_builder/lio_builder.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/livox_ros_driver2/CustomPoint.h
 fastlio2/CMakeFiles/map_builder_node.dir/src/lio_builder/lio_builder.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/esekfom/esekfom.hpp
 fastlio2/CMakeFiles/map_builder_node.dir/src/lio_builder/lio_builder.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/esekfom/util.hpp
 fastlio2/CMakeFiles/map_builder_node.dir/src/lio_builder/lio_builder.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/mtk/build_manifold.hpp
@@ -1388,6 +1394,8 @@ fastlio2/CMakeFiles/map_builder_node.dir/src/lio_builder/lio_builder.cpp.o: /usr
 fastlio2/CMakeFiles/map_builder_node.dir/src/lio_builder/lio_builder.cpp.o: /usr/include/pcl-1.10/pcl/point_types.h
 fastlio2/CMakeFiles/map_builder_node.dir/src/lio_builder/lio_builder.cpp.o: /usr/include/pcl-1.10/pcl/register_point_struct.h
 
+fastlio2/CMakeFiles/map_builder_node.dir/src/localizer/icp_localizer.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/livox_ros_driver2/CustomMsg.h
+fastlio2/CMakeFiles/map_builder_node.dir/src/localizer/icp_localizer.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/livox_ros_driver2/CustomPoint.h
 fastlio2/CMakeFiles/map_builder_node.dir/src/localizer/icp_localizer.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/esekfom/esekfom.hpp
 fastlio2/CMakeFiles/map_builder_node.dir/src/localizer/icp_localizer.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/esekfom/util.hpp
 fastlio2/CMakeFiles/map_builder_node.dir/src/localizer/icp_localizer.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/mtk/build_manifold.hpp
@@ -1898,9 +1906,8 @@ fastlio2/CMakeFiles/map_builder_node.dir/src/localizer/icp_localizer.cpp.o: /usr
 fastlio2/CMakeFiles/map_builder_node.dir/src/localizer/icp_localizer.cpp.o: /usr/include/pcl-1.10/pcl/search/pcl_search.h
 fastlio2/CMakeFiles/map_builder_node.dir/src/localizer/icp_localizer.cpp.o: /usr/include/pcl-1.10/pcl/search/search.h
 
-fastlio2/CMakeFiles/map_builder_node.dir/src/map_builder_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/fastlio/SaveMap.h
-fastlio2/CMakeFiles/map_builder_node.dir/src/map_builder_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/fastlio/SaveMapRequest.h
-fastlio2/CMakeFiles/map_builder_node.dir/src/map_builder_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/fastlio/SaveMapResponse.h
+fastlio2/CMakeFiles/map_builder_node.dir/src/map_builder_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/livox_ros_driver2/CustomMsg.h
+fastlio2/CMakeFiles/map_builder_node.dir/src/map_builder_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/devel/include/livox_ros_driver2/CustomPoint.h
 fastlio2/CMakeFiles/map_builder_node.dir/src/map_builder_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/esekfom/esekfom.hpp
 fastlio2/CMakeFiles/map_builder_node.dir/src/map_builder_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/esekfom/util.hpp
 fastlio2/CMakeFiles/map_builder_node.dir/src/map_builder_node.cpp.o: /home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/include/IKFoM_toolkit/mtk/build_manifold.hpp

@@ -184,8 +184,6 @@ struct Printer< ::fastlio::SlamStartRequest_<ContainerAllocator> >
 {
   template<typename Stream> static void stream(Stream& s, const std::string& indent, const ::fastlio::SlamStartRequest_<ContainerAllocator>& v)
   {
-    if (false || !indent.empty())
-      s << std::endl;
     s << indent << "code: ";
     Printer<int32_t>::stream(s, indent + "  ", v.code);
   }

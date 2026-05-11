@@ -7,7 +7,7 @@ from fastlio.srv import SlamReLoc  # 替换为实际服务路径
 class SlamRelocFromRViz:
     def __init__(self):
         self.pose_received = False
-        self.pcd_path = rospy.get_param("~pcd_path", "/home/nvidia/Go2Nav2D/src/FAST_LIO_LOCALIZATION/PCD/three_floors.pcd")
+        self.pcd_path = rospy.get_param("~pcd_path", "/home/unitree/auto_nav/WK/G1Nav2D/src/fastlio2/PCD/map.pcd")
 
         rospy.wait_for_service('/slam_reloc')
         self.reloc_service = rospy.ServiceProxy('/slam_reloc', SlamReLoc)

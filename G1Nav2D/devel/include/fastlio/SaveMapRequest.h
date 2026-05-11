@@ -192,12 +192,8 @@ struct Printer< ::fastlio::SaveMapRequest_<ContainerAllocator> >
 {
   template<typename Stream> static void stream(Stream& s, const std::string& indent, const ::fastlio::SaveMapRequest_<ContainerAllocator>& v)
   {
-    if (false || !indent.empty())
-      s << std::endl;
     s << indent << "save_path: ";
     Printer<std::basic_string<char, std::char_traits<char>, typename std::allocator_traits<ContainerAllocator>::template rebind_alloc<char>>>::stream(s, indent + "  ", v.save_path);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "resolution: ";
     Printer<float>::stream(s, indent + "  ", v.resolution);
   }

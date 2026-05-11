@@ -192,12 +192,8 @@ struct Printer< ::fastlio::MapConvertResponse_<ContainerAllocator> >
 {
   template<typename Stream> static void stream(Stream& s, const std::string& indent, const ::fastlio::MapConvertResponse_<ContainerAllocator>& v)
   {
-    if (false || !indent.empty())
-      s << std::endl;
     s << indent << "status: ";
     Printer<int32_t>::stream(s, indent + "  ", v.status);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "message: ";
     Printer<std::basic_string<char, std::char_traits<char>, typename std::allocator_traits<ContainerAllocator>::template rebind_alloc<char>>>::stream(s, indent + "  ", v.message);
   }

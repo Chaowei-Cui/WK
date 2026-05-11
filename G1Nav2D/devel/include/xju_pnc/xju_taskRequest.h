@@ -307,24 +307,14 @@ struct Printer< ::xju_pnc::xju_taskRequest_<ContainerAllocator> >
 {
   template<typename Stream> static void stream(Stream& s, const std::string& indent, const ::xju_pnc::xju_taskRequest_<ContainerAllocator>& v)
   {
-    if (false || !indent.empty())
-      s << std::endl;
     s << indent << "type: ";
     Printer<uint8_t>::stream(s, indent + "  ", v.type);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "command: ";
     Printer<uint8_t>::stream(s, indent + "  ", v.command);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "dir: ";
     Printer<std::basic_string<char, std::char_traits<char>, typename std::allocator_traits<ContainerAllocator>::template rebind_alloc<char>>>::stream(s, indent + "  ", v.dir);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "path_name: ";
     Printer<std::basic_string<char, std::char_traits<char>, typename std::allocator_traits<ContainerAllocator>::template rebind_alloc<char>>>::stream(s, indent + "  ", v.path_name);
-    if (true || !indent.empty())
-      s << std::endl;
     s << indent << "map: ";
     Printer<std::basic_string<char, std::char_traits<char>, typename std::allocator_traits<ContainerAllocator>::template rebind_alloc<char>>>::stream(s, indent + "  ", v.map);
   }
